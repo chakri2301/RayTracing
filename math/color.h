@@ -7,7 +7,7 @@
 
 using color = vec3;
 
-void write_color(std::ostream& out, const color& pixel_color) {
+inline void write_color(std::ostream& out, const color& pixel_color) {
     float r = pixel_color.x;
     float g = pixel_color.y;
     float b = pixel_color.z;

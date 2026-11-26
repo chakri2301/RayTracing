@@ -10,6 +10,8 @@ class camera {
 public:
   float aspectRatio = 0.625f;
   int imageWidth = 800;
+  int samplesPerPix = 10;
+
   void render(hittableList &world) {
     initialize();
     std::cout << "P3\n" << imageWidth << " " << imageHeight << "\n255\n";
@@ -18,11 +20,11 @@ public:
       std::clog << "\rScanlines remaining: " << (imageHeight - j) << ' '
                 << std::flush;
       for (int i = 0; i < imageWidth; i++) {
-        vec3 pixelCenter = (i * pixeldU) + (j * pixeldV) + pixel00Loc;
-        vec3 rayDirection = pixelCenter - cameraCenter;
-        ray r(cameraCenter, rayDirection);
-        color pColor = RayColor(r, world);
-        //std::cout << pColor << "\n";
+        color pColor(0.0, 0.0, 0.0);
+        for (int k = 0; k < samplesPerPix; k++) {
+          ray r = getRay(i, j);
+          pColor += RayColor(r, world) * colorScale;
+        }
         write_color(std::cout, pColor);
       }
     }
@@ -36,6 +38,7 @@ private:
   vec3 pixeldV;
   point3 pixel00Loc;
   point3 cameraCenter;
+  float colorScale;
   void initialize() {
     imageHeight = (int)imageWidth * aspectRatio;
     imageHeight = (imageHeight < 1) ? 1 : imageHeight;
@@ -44,6 +47,7 @@ private:
     hittableList world;
     world.add(std::make_shared<sphere>(point3(0, -100.5, -1), 100));
     world.add(std::make_shared<sphere>(point3(0, 0, -1), 0.5));
+    colorScale = 1 / (float)samplesPerPix;
     // Camera
     float focalLength = 1.0f;
     float viewPortHeight = 2.0f;
@@ -63,13 +67,19 @@ private:
   color RayColor(ray &r, hittableList &world) {
     hitRecord rec;
     if (world.hit(r, interval(0, infinity), rec)) {
-      //std::cout << rec.N << "\n";
-      //std::cout << "CameHere\n";
+      // std::cout << rec.N << "\n";
+      // std::cout << "CameHere\n";
       return 0.5 * (rec.N + color(1, 1, 1));
     }
     vec3 unitV = unitVector(r.direction());
     float a = 0.5 * (unitV.y + 1.0);
     return (1.0 - a) * color(1.0, 1.0, 1.0) + a * color(0.5, 0.7, 1.0);
+  }
+  // Get random ray in pixel (i, j)
+  ray getRay(int i, int j) const {
+    point3 point = pixel00Loc + pixeldU * (i + randomFloat() - 0.5) +
+                   pixeldV * (j + randomFloat() - 0.5);
+    return ray(cameraCenter, point - cameraCenter);
   }
 };
 #endif

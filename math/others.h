@@ -1,5 +1,6 @@
 #ifndef OTHERS_H
 #define OTHERS_H
+#include <cstdlib>
 #include <limits>
 const float infinity = std::numeric_limits<float>::infinity();
 const double pi = 3.1415926535897932385;
@@ -23,7 +24,9 @@ public:
   static const interval empty;
   static const interval universe;
 };
-const interval interval::universe = interval(-infinity, +infinity);
 const interval interval::empty = interval(+infinity, -infinity);
-
+const interval interval::universe = interval(-infinity, +infinity);
+inline float randomFloat(){
+  return (float)std::rand()/(RAND_MAX + 1.0);
+}
 #endif

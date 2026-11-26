@@ -13,6 +13,6 @@ int main() {
   camera cam;
   cam.aspectRatio = 9.0/16.0;
   cam.imageWidth = 400;
-  
+  cam.samplesPerPix = 10;
   cam.render(world);
 }
