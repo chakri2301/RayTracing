@@ -10,7 +10,7 @@ run:
 clean:
 	rm -rvf ./build/
 all: clean cmake build run
-show:
-	swayimg -F $(N).ppm
 update: build run
-	swayimg -F $(N).ppm
+	echo Done
+bmp:
+	./bmpc out.ppm -o pic.bmp

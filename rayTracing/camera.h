@@ -11,6 +11,7 @@ public:
   float aspectRatio = 0.625f;
   int imageWidth = 800;
   int samplesPerPix = 10;
+  int maxDepth = 50;
 
   void render(hittableList &world) {
     initialize();
@@ -23,12 +24,11 @@ public:
         color pColor(0.0, 0.0, 0.0);
         for (int k = 0; k < samplesPerPix; k++) {
           ray r = getRay(i, j);
-          pColor += RayColor(r, world) * colorScale;
+          pColor += RayColor(r, world, maxDepth) * colorScale;
         }
         write_color(std::cout, pColor);
       }
     }
-
     std::clog << "\rDone.                 \n";
   }
 
@@ -64,12 +64,17 @@ private:
     pixel00Loc = viewportUpperLeft + 0.5 * (pixeldU + pixeldV);
   }
 
-  color RayColor(ray &r, hittableList &world) {
+  color RayColor(ray &r, hittableList &world, int depth) {
+    if (depth <= 0) {
+      return color(0.0, 0.0, 0.0);
+    }
     hitRecord rec;
-    if (world.hit(r, interval(0, infinity), rec)) {
-      // std::cout << rec.N << "\n";
-      // std::cout << "CameHere\n";
-      return 0.5 * (rec.N + color(1, 1, 1));
+
+    if (world.hit(r, interval(0.001f, infinity), rec)) {
+      vec3 rayDir = randomOnHemisphere(rec.N);
+      ray reflection = ray(rec.p, rayDir);
+      color c = 0.5* RayColor(reflection, world, depth - 1);
+      return c;
     }
     vec3 unitV = unitVector(r.direction());
     float a = 0.5 * (unitV.y + 1.0);
