@@ -70,10 +70,10 @@ private:
     }
     hitRecord rec;
 
-    if (world.hit(r, interval(0.001f, infinity), rec)) {
-      vec3 rayDir = randomOnHemisphere(rec.N);
+    if (world.hit(r, interval(0.0001f, infinity), rec)) {
+      vec3 rayDir = rec.N + randomUnitVector();
       ray reflection = ray(rec.p, rayDir);
-      color c = 0.5* RayColor(reflection, world, depth - 1);
+      color c = 0.5 * RayColor(reflection, world, depth - 1);
       return c;
     }
     vec3 unitV = unitVector(r.direction());
