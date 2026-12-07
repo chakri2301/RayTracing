@@ -15,14 +15,16 @@ public:
     objects.push_back(object);
   }
   bool hit(ray &r, interval i, hitRecord &rec) {
+    hitRecord tempRec;
     float minT = i.max();
     bool hitAny = false;
 
     for (std::shared_ptr<hittable> &ob : objects) {
-      if (ob->hit(r, i, rec)) {
+      if (ob->hit(r, interval(i.min(), minT), tempRec)) {
         hitAny = true;
-        if (rec.t < minT) {
-          minT = rec.t;
+        if (tempRec.t < minT) {
+          minT = tempRec.t;
+          rec = tempRec;
         }
       }
     }

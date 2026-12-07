@@ -36,6 +36,10 @@ public:
     return vec3(randomFloat(min, max), randomFloat(min, max),
                 randomFloat(min, max));
   }
+  bool nearZero() const {
+    float s = 1e-8;
+    return (std::fabs(x) < s) && (std::fabs(y) < s) && (std::fabs(z) < s);
+  }
 };
 using point3 = vec3;
 inline std::ostream &operator<<(std::ostream &out, const vec3 &v) {
@@ -58,6 +62,9 @@ inline vec3 operator/(const vec3 &v, float t) { return (1 / t) * v; }
 
 inline float dot(const vec3 &u, const vec3 &v) {
   return u.x * v.x + u.y * v.y + u.z * v.z;
+}
+inline vec3 reflect(const vec3 &normal, const vec3 &ray) {
+  return ray - 2*dot(normal, ray) * normal;
 }
 
 inline vec3 cross(const vec3 &u, const vec3 &v) {

@@ -3,11 +3,16 @@
 #include "../math/vec3.h"
 #include "ray.h"
 #include "../math/others.h"
+
+#include <memory>
+using namespace std;
+class material;
 class hitRecord {
 public:
   point3 p;
   vec3 N;
   float t;
+  shared_ptr<material> mat;
   bool frontFace;
   void setFaceNormal(ray &r, vec3 &outwardNormal) {
     frontFace = (dot(r.direction(), outwardNormal) > 0) ? false : true;

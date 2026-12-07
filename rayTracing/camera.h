@@ -3,6 +3,7 @@
 #include "../math/color.h"
 #include "hittable.h"
 #include "hittableList.h"
+#include "material.h"
 #include "sphere.h"
 #include <iostream>
 #include <memory>
@@ -45,8 +46,8 @@ private:
 
     // World
     hittableList world;
-    world.add(std::make_shared<sphere>(point3(0, -100.5, -1), 100));
-    world.add(std::make_shared<sphere>(point3(0, 0, -1), 0.5));
+    // world.add(std::make_shared<sphere>(point3(0, -100.5, -1), 100));
+    // world.add(std::make_shared<sphere>(point3(0, 0, -1), 0.5));
     colorScale = 1 / (float)samplesPerPix;
     // Camera
     float focalLength = 1.0f;
@@ -69,12 +70,13 @@ private:
       return color(0.0, 0.0, 0.0);
     }
     hitRecord rec;
-
+    color attenutation;
+    ray scattered;
     if (world.hit(r, interval(0.0001f, infinity), rec)) {
-      vec3 rayDir = rec.N + randomUnitVector();
-      ray reflection = ray(rec.p, rayDir);
-      color c = 0.5 * RayColor(reflection, world, depth - 1);
-      return c;
+      if (rec.mat->scatter(r, rec, scattered, attenutation)) {
+        return attenutation * RayColor(scattered, world, depth - 1);
+      }
+      return color(0.0, 0.0, 0.0);
     }
     vec3 unitV = unitVector(r.direction());
     float a = 0.5 * (unitV.y + 1.0);
