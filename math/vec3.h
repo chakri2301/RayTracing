@@ -64,9 +64,14 @@ inline float dot(const vec3 &u, const vec3 &v) {
   return u.x * v.x + u.y * v.y + u.z * v.z;
 }
 inline vec3 reflect(const vec3 &normal, const vec3 &ray) {
-  return ray - 2*dot(normal, ray) * normal;
+  return ray - 2 * dot(normal, ray) * normal;
 }
-
+inline vec3 refract(const vec3 &rIn, const vec3 &normal, float n1, float n2) {
+  vec3 rPerpendicular = (n1 / n2) * (rIn - dot(rIn, normal) * normal);
+  vec3 rParallel =
+      -std::sqrt(std::fabs(1 - rPerpendicular.length_squared())) * normal;
+  return rPerpendicular + rParallel;
+}
 inline vec3 cross(const vec3 &u, const vec3 &v) {
   return vec3(u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z,
               u.x * v.y - u.y * v.x);
