@@ -4,3 +4,4 @@ CMakeFiles
 CMakeCache.txt
 bmpc
 out.ppm
+.clang-format

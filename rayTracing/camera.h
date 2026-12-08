@@ -5,6 +5,7 @@
 #include "hittableList.h"
 #include "material.h"
 #include "sphere.h"
+#include <cmath>
 #include <iostream>
 #include <memory>
 class camera {
@@ -13,6 +14,7 @@ public:
   int imageWidth = 800;
   int samplesPerPix = 10;
   int maxDepth = 50;
+  float vfov = 90;
 
   void render(hittableList &world) {
     initialize();
@@ -51,8 +53,10 @@ private:
     colorScale = 1 / (float)samplesPerPix;
     // Camera
     float focalLength = 1.0f;
-    float viewPortHeight = 2.0f;
+    float h = std::tan(degToRad(vfov) / 2);
+    float viewPortHeight = 2 * h * focalLength;
     float viewPortWidth = viewPortHeight * (float)(imageWidth) / imageHeight;
+
     cameraCenter = point3(0, 0, 0);
 
     vec3 viewPortU = vec3(viewPortWidth, 0, 0);
