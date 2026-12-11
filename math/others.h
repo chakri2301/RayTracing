@@ -27,8 +27,8 @@ public:
   static const interval empty;
   static const interval universe;
 };
-const interval interval::empty = interval(+infinity, -infinity);
-const interval interval::universe = interval(-infinity, +infinity);
+inline const interval interval::empty = interval(+infinity, -infinity);
+inline const interval interval::universe = interval(-infinity, +infinity);
 inline float randomFloat() { return (float)std::rand() / (RAND_MAX + 1.0); }
 inline float randomFloat(float min, float max) {
   return min + (max-min)*(float)std::rand() / (RAND_MAX + 1.0);

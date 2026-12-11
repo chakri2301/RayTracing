@@ -4,10 +4,8 @@
 #include "hittable.h"
 #include "hittableList.h"
 #include "material.h"
-#include "sphere.h"
 #include <cmath>
 #include <iostream>
-#include <memory>
 class camera {
 public:
   float aspectRatio = 0.625f;

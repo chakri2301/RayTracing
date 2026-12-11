@@ -1,0 +1,39 @@
+#heading {
+    text-align: center;
+    margin: 0px;
+    margin-bottom: 10px;
+    background-color: rgb(49, 49, 49);
+    color: white;
+    border: 2px solid rgb(28, 28, 28);
+    border-radius: 0px 0px 20px 20px;
+}
+
+.image {
+    width: 300px;
+    border-radius: 10px;
+}
+
+#thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.thumbnail {
+    padding: 10px;
+    background-color: #575757;
+    border: 2px solid black;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: white;
+}
+
+body {
+    font-family: monospace;
+    margin: 0px;
+    background-color: black;
+}
