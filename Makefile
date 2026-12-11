@@ -14,3 +14,5 @@ update: build run
 	echo Done
 bmp:
 	./bmpc out.ppm -o pic.bmp
+show:
+	./build/main

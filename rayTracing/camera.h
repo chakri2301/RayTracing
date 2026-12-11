@@ -1,10 +1,13 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 #include "../math/color.h"
+#include "fenster.h"
 #include "hittable.h"
 #include "hittableList.h"
 #include "material.h"
 #include <cmath>
+#include <cstdint>
+#include <cstdlib>
 #include <iostream>
 class camera {
 public:
@@ -16,7 +19,8 @@ public:
 
   void render(hittableList &world) {
     initialize();
-    std::cout << "P3\n" << imageWidth << " " << imageHeight << "\n255\n";
+    std::cout << "P3\n"
+              << imageWidth << " " << imageHeight << "\n255\n";
 
     for (int j = 0; j < imageHeight; j++) {
       std::clog << "\rScanlines remaining: " << (imageHeight - j) << ' '
@@ -28,6 +32,38 @@ public:
           pColor += RayColor(r, world, maxDepth) * colorScale;
         }
         write_color(std::cout, pColor);
+      }
+    }
+    std::clog << "\rDone.                 \n";
+  }
+  void liveRender(hittableList &world) {
+    initialize();
+    uint32_t *buf;
+    buf = (uint32_t *)malloc(imageHeight * imageWidth * sizeof(uint32_t));
+    struct fenster f = {.title = "hello", .width = imageWidth, .height = imageHeight, .buf = buf};
+    fenster_open(&f);
+    for (int i = 0; i < imageWidth; i++) {
+      for (int j = 0; j < imageHeight; j++) {
+        fenster_pixel(&f, i, j) = 1;
+      }
+    }
+    std::cout << "P3\n"
+              << imageWidth << " " << imageHeight << "\n255\n";
+
+    for (int j = 0; j < imageHeight; j++) {
+      std::clog << "\rScanlines remaining: " << (imageHeight - j) << ' '
+                << std::flush;
+      for (int i = 0; i < imageWidth; i++) {
+        color pColor(0.0, 0.0, 0.0);
+        for (int k = 0; k < samplesPerPix; k++) {
+          ray r = getRay(i, j);
+          pColor += RayColor(r, world, maxDepth) * colorScale;
+        }
+        fenster_pixel(&f, i, j) = get_color_for_fenster(pColor);
+      }
+      if (fenster_loop(&f) != 0) {
+        fenster_close(&f);
+        return;
       }
     }
     std::clog << "\rDone.                 \n";
